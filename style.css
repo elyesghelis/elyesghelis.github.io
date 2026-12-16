@@ -26,6 +26,64 @@
     --accent: #3a6650;
 }
 
+/* Une teinte par catégorie : Accueil (vert), À propos (terre), Contact (ardoise), pages légales (gris) */
+
+body.theme-terre {
+    --fond: #f8f3ec;
+    --colonne: #ecdfcf;
+    --texte: #2f2720;
+    --doux: #66584b;
+    --accent: #9a4a26;
+}
+
+body.theme-ardoise {
+    --fond: #f1f5f8;
+    --colonne: #d8e3ec;
+    --texte: #1f2d38;
+    --doux: #4c5f6e;
+    --accent: #2d5a7b;
+}
+
+body.theme-gris {
+    --fond: #f4f4f1;
+    --colonne: #e1e1dc;
+    --texte: #262826;
+    --doux: #5a5d5a;
+    --accent: #4a5560;
+}
+
+/* Icônes : fichiers SVG dans icones/, colorées par le texte qui les entoure */
+
+.ico {
+    display: inline-block;
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+    background-color: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat;
+    mask: var(--ico) center / contain no-repeat;
+}
+
+.i-house { --ico: url("icones/house.svg"); }
+.i-user { --ico: url("icones/user.svg"); }
+.i-mail { --ico: url("icones/mail.svg"); }
+.i-download { --ico: url("icones/download.svg"); }
+.i-shield-check { --ico: url("icones/shield-check.svg"); }
+.i-graduation-cap { --ico: url("icones/graduation-cap.svg"); }
+.i-award { --ico: url("icones/award.svg"); }
+.i-briefcase { --ico: url("icones/briefcase.svg"); }
+.i-wrench { --ico: url("icones/wrench.svg"); }
+.i-file-text { --ico: url("icones/file-text.svg"); }
+.i-logo-unity { --ico: url("icones/logo-unity.svg"); }
+.i-logo-python { --ico: url("icones/logo-python.svg"); }
+.i-logo-html5 { --ico: url("icones/logo-html5.svg"); }
+.i-logo-github { --ico: url("icones/logo-github.svg"); }
+.i-logo-cisco { --ico: url("icones/logo-cisco.svg"); }
+.i-logo-gmail { --ico: url("icones/logo-gmail.svg"); }
+.i-send { --ico: url("icones/send.svg"); }
+.i-copy { --ico: url("icones/copy.svg"); }
+.bouton-copie.ok .ico { --ico: url("icones/check.svg"); }
+
 /* Base : deux colonnes, le menu à gauche et le contenu à droite */
 
 body {
@@ -92,7 +150,9 @@ nav li + li {
 }
 
 nav a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 8px 14px;
     border-radius: 6px;
 }
@@ -110,6 +170,12 @@ nav a[aria-current="page"] {
 address {
     margin-top: auto;
     font-style: normal;
+}
+
+address a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 /* Contenu */
@@ -158,7 +224,9 @@ h2 {
 }
 
 .bouton {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     padding: 14px 28px;
     border-radius: 6px;
     background-color: var(--accent);
@@ -287,7 +355,11 @@ section {
 }
 
 .copie button {
-    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 18px;
     border: 2px solid var(--accent);
     border-radius: 6px;
     background: none;
@@ -300,6 +372,34 @@ section {
 .copie button:hover {
     background-color: var(--accent);
     color: var(--fond);
+}
+
+/* Boutons : taille tactile, appui et focus clavier visibles */
+
+.bouton,
+.copie button {
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bouton {
+    min-height: 48px;
+    padding-block: 10px;
+}
+
+.bouton:active,
+.copie button:active {
+    transform: translateY(1px);
+}
+
+.bouton:focus-visible,
+.copie button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#retour {
+    color: var(--doux);
+    font-size: 0.9rem;
 }
 
 /* Pied de page : liens légaux */
@@ -326,6 +426,138 @@ footer a {
     font-style: italic;
 }
 
+/* Titres de section avec icône, logos des outils, mentions du pied de page */
+
+h2 .ico {
+    margin-right: 10px;
+    color: var(--accent);
+    vertical-align: -0.18em;
+}
+
+.logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.logos li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--doux);
+}
+
+.logos .ico {
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+}
+
+.dernier {
+    max-width: 600px;
+    margin: 40px 0 0;
+    color: var(--doux);
+}
+
+footer .credits {
+    margin: 12px 0 0;
+    color: var(--doux);
+    font-size: 0.8rem;
+}
+
+/* Animations : une par catégorie, jamais si le visiteur les a désactivées */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Changement de page : les couleurs de la colonne passent en fondu */
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(root) {
+        animation-duration: 0.35s;
+    }
+
+    /* Accueil : le contenu monte l'un après l'autre */
+    .page-accueil > *:not(footer) {
+        animation: monter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .page-accueil > :nth-child(2) { animation-delay: 0.08s; }
+    .page-accueil > :nth-child(3) { animation-delay: 0.16s; }
+    .page-accueil > :nth-child(4) { animation-delay: 0.24s; }
+    .page-accueil > :nth-child(5) { animation-delay: 0.32s; }
+
+    /* Contact : les boutons arrivent de la gauche */
+    .choix li {
+        animation: entrer 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .choix li:nth-child(2) { animation-delay: 0.1s; }
+    .choix li:nth-child(3) { animation-delay: 0.2s; }
+}
+
+@keyframes monter {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes entrer {
+    from { opacity: 0; transform: translateX(-24px); }
+}
+
+/* Mise en page éditoriale : le titre de chaque section à gauche, son contenu à droite */
+
+main {
+    max-width: 1040px;
+}
+
+main > section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid color-mix(in srgb, var(--texte) 16%, transparent);
+}
+
+main > section > h2 {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+}
+
+main > section > p:first-of-type,
+main > section > ul:first-of-type {
+    margin-top: 0;
+}
+
+main > section > p {
+    margin-bottom: 12px;
+}
+
+/* Grand écran : titre à gauche, contenu à droite */
+@media (min-width: 1100px) {
+    main > section {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        column-gap: 40px;
+    }
+
+    main > section > h2 {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        margin: 0;
+    }
+
+    main > section > :not(h2) {
+        grid-column: 2;
+    }
+}
+
+/* La première section suit directement l'introduction */
+.intro + section {
+    margin-top: 56px;
+}
+
 /* Écrans étroits : la colonne passe au-dessus du contenu */
 
 @media (max-width: 800px) {
@@ -345,7 +577,12 @@ footer a {
 
     nav ul {
         display: flex;
+        flex-wrap: wrap;
         gap: 4px;
+    }
+
+    nav a {
+        padding: 8px 10px;
     }
 
     nav li + li {
@@ -358,6 +595,16 @@ footer a {
 
     main {
         padding: 48px 20px 56px;
+    }
+
+    main > section {
+        display: block;
+        margin-top: 40px;
+        padding-top: 24px;
+    }
+
+    main > section > h2 {
+        margin-bottom: 16px;
     }
 
     h1 {

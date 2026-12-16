@@ -5,42 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Contacter Ghelis Elyes pour un stage : écrire par Gmail, Outlook ou votre application de messagerie.">
     <title>Contact – Ghelis Elyes</title>
+    <meta name="theme-color" content="#d8e3ec">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Contact – Ghelis Elyes">
+    <meta property="og:description" content="Contacter Ghelis Elyes pour un stage : écrire par Gmail, Outlook ou votre application de messagerie.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="polices/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-ardoise">
     <header>
         <p class="nom"><a href="index.html">Ghelis Elyes</a></p>
         <nav aria-label="Menu principal">
             <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="apropos.html">À propos de moi</a></li>
-                <li><a href="contact.html" aria-current="page">Contact</a></li>
+                <li><a href="index.html"><span class="ico i-house"></span>Accueil</a></li>
+                <li><a href="apropos.html"><span class="ico i-user"></span>À propos de moi</a></li>
+                <li><a href="contact.html" aria-current="page"><span class="ico i-mail"></span>Contact</a></li>
             </ul>
         </nav>
-        <address><a href="contact.html">M’écrire un e-mail</a></address>
+        <address><a href="contact.html"><span class="ico i-mail"></span>M’écrire un e-mail</a></address>
     </header>
 
     <main>
         <h1>Me contacter</h1>
-        <p class="intro">Vous cherchez un stagiaire en informatique et réseaux&nbsp;? Choisissez comment m’écrire. Le message est déjà préparé, il n’y a qu’à l’envoyer.</p>
+        <p class="intro">Vous cherchez un stagiaire en informatique et réseaux&nbsp;? Choisissez comment m’écrire.</p>
 
         <section>
-            <h2>Écrire depuis&hellip;</h2>
+            <h2>Écrire depuis</h2>
             <ul class="choix">
-                <li><a class="bouton" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gheliselyes883%40gmail.com&amp;su=Proposition%20de%20stage&amp;body=Bonjour%20Elyes%2C%0A%0A" target="_blank" rel="noopener">Gmail</a></li>
-                <li><a class="bouton" href="https://outlook.live.com/mail/0/deeplink/compose?to=gheliselyes883%40gmail.com&amp;subject=Proposition%20de%20stage&amp;body=Bonjour%20Elyes%2C%0A%0A" target="_blank" rel="noopener">Outlook</a></li>
-                <li><a class="bouton" href="mailto:gheliselyes883@gmail.com?subject=Proposition%20de%20stage&amp;body=Bonjour%20Elyes%2C%0A%0A">Application de messagerie</a></li>
+                <li><a class="bouton" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gheliselyes883%40gmail.com&amp;su=Proposition%20de%20stage&amp;body=Bonjour%20Elyes%2C%0A%0A" target="_blank" rel="noopener"><span class="ico i-logo-gmail"></span>Gmail</a></li>
+                <li><a class="bouton" href="https://outlook.live.com/mail/0/deeplink/compose?to=gheliselyes883%40gmail.com&amp;subject=Proposition%20de%20stage&amp;body=Bonjour%20Elyes%2C%0A%0A" target="_blank" rel="noopener"><span class="ico i-mail"></span>Outlook</a></li>
+                <li><a class="bouton" href="mailto:gheliselyes883@gmail.com?subject=Proposition%20de%20stage&amp;body=Bonjour%20Elyes%2C%0A%0A"><span class="ico i-send"></span>Application de messagerie</a></li>
             </ul>
         </section>
 
         <section>
-            <h2>Une autre messagerie</h2>
-            <p>Copiez mon adresse et collez-la dans votre messagerie (Yahoo, Orange, messagerie d’entreprise&hellip;).</p>
+            <h2>Autre messagerie</h2>
             <p class="copie">
                 <code id="adresse">gheliselyes883@gmail.com</code>
-                <button type="button" id="copier" hidden>Copier l’adresse</button>
+                <button type="button" id="copier" class="bouton-copie" hidden><span class="ico i-copy"></span><span id="texte-copie">Copier</span></button>
                 <span id="retour" role="status"></span>
             </p>
         </section>
@@ -48,6 +52,7 @@
         <footer>
             <a href="mentions-legales.html">Mentions légales</a>
             <a href="confidentialite.html">Politique de confidentialité</a>
+            <p class="credits">Icônes : Lucide (licence ISC) et Simple Icons (CC0).</p>
         </footer>
     </main>
     <script src="contact.js"></script>

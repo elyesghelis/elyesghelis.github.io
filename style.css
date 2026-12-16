@@ -1,4 +1,4 @@
-/* Polices hébergées sur le site (aucune requête vers Google) */
+/* Polices hébergées sur le site (aucune requête vers un service externe) */
 
 @font-face {
     font-family: "Fraunces";
@@ -16,43 +16,60 @@
     src: url("polices/manrope-latin.woff2") format("woff2");
 }
 
-/* Couleurs du site */
-
-:root {
-    --fond: #f4f7f2;
-    --colonne: #dbe7dc;
-    --texte: #223028;
-    --doux: #58685e;
-    --accent: #3a6650;
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("polices/plex-mono-latin.woff2") format("woff2");
 }
 
-/* Une teinte par catégorie : Accueil (vert), À propos (terre), Contact (ardoise), pages légales (gris) */
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("polices/plex-mono-latin-500.woff2") format("woff2");
+}
+
+/* Papier et encre : une feuille de carnet, une encre par page */
+
+:root {
+    --fond: #f2efe3;
+    --colonne: #e7e4d2;
+    --texte: #1f2a22;
+    --doux: #555d4d;
+    --accent: #2f5d44;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --trait: 1px solid color-mix(in srgb, var(--texte) 55%, transparent);
+    --filet: 1px dotted color-mix(in srgb, var(--texte) 45%, transparent);
+}
 
 body.theme-terre {
-    --fond: #f8f3ec;
-    --colonne: #ecdfcf;
-    --texte: #2f2720;
-    --doux: #66584b;
+    --fond: #f4eee2;
+    --colonne: #eadfca;
+    --texte: #2b2219;
+    --doux: #65563f;
     --accent: #9a4a26;
 }
 
 body.theme-ardoise {
-    --fond: #f1f5f8;
-    --colonne: #d8e3ec;
-    --texte: #1f2d38;
-    --doux: #4c5f6e;
+    --fond: #eceee8;
+    --colonne: #dde2da;
+    --texte: #1c2830;
+    --doux: #4a5a61;
     --accent: #2d5a7b;
 }
 
 body.theme-gris {
-    --fond: #f4f4f1;
-    --colonne: #e1e1dc;
-    --texte: #262826;
-    --doux: #5a5d5a;
-    --accent: #4a5560;
+    --fond: #f1efe9;
+    --colonne: #e2dfd6;
+    --texte: #262523;
+    --doux: #5a5953;
+    --accent: #454b52;
 }
 
-/* Icônes : fichiers SVG dans icones/, colorées par le texte qui les entoure */
+/* Icônes : seulement dans les boutons et la liste des outils */
 
 .ico {
     display: inline-block;
@@ -84,7 +101,7 @@ body.theme-gris {
 .i-copy { --ico: url("icones/copy.svg"); }
 .bouton-copie.ok .ico { --ico: url("icones/check.svg"); }
 
-/* Base : deux colonnes, le menu à gauche et le contenu à droite */
+/* Base : le menu à gauche, la feuille à droite */
 
 body {
     display: grid;
@@ -94,8 +111,8 @@ body {
     background-color: var(--fond);
     color: var(--texte);
     font-family: "Manrope", sans-serif;
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.65;
 }
 
 h1,
@@ -112,7 +129,7 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* Colonne de gauche : nom, menu, contact */
+/* Colonne de gauche : nom, menu, cartouche */
 
 header {
     position: sticky;
@@ -121,7 +138,8 @@ header {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    padding: 40px 32px;
+    padding: 40px 28px 28px;
+    border-right: var(--trait);
     background-color: var(--colonne);
 }
 
@@ -130,7 +148,7 @@ header a {
 }
 
 .nom {
-    margin: 0 0 32px;
+    margin: 0 0 40px;
     font-size: 1.5rem;
 }
 
@@ -145,30 +163,58 @@ nav ul {
     list-style: none;
 }
 
-nav li + li {
-    margin-top: 4px;
-}
-
 nav a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px;
-    border-radius: 6px;
+    display: block;
+    padding: 6px 0;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    border-bottom: var(--filet);
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: var(--accent);
 }
 
-/* La page où l'on se trouve : fond clair et texte en gras */
+/* La page où l'on se trouve : encre pleine, trait marqué */
 nav a[aria-current="page"] {
-    background-color: var(--fond);
-    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* Cartouche de plan en bas de la colonne */
+
+.cartouche {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin: auto 0 0;
+    border: var(--trait);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+.cartouche dt,
+.cartouche dd {
+    margin: 0;
+    padding: 5px 8px;
+    border-top: var(--filet);
+}
+
+.cartouche dt:first-of-type,
+.cartouche dd:first-of-type {
+    border-top: 0;
+}
+
+.cartouche dt {
+    border-right: var(--filet);
+    color: var(--doux);
 }
 
 address {
-    margin-top: auto;
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
     font-style: normal;
 }
 
@@ -182,9 +228,10 @@ address a {
 
 main {
     box-sizing: border-box;
-    max-width: 800px;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 72px;
+    counter-reset: section;
 }
 
 main a {
@@ -200,15 +247,10 @@ h1 {
     font-size: 3.5rem;
 }
 
-h2 {
-    margin: 0 0 16px;
-    font-size: 1.5rem;
-}
-
 .intro {
-    max-width: 600px;
+    max-width: 620px;
     margin: 0 0 32px;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
 }
 
 .filiere {
@@ -227,27 +269,93 @@ h2 {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 14px 28px;
-    border-radius: 6px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 10px 24px;
+    border: 2px solid var(--accent);
     background-color: var(--accent);
     color: var(--fond);
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 500;
     text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .bouton:hover {
+    border-color: var(--texte);
     background-color: var(--texte);
     color: var(--fond);
 }
 
-/* À propos */
-
-section {
-    margin-top: 64px;
+.bouton.secondaire {
+    background-color: transparent;
+    color: var(--accent);
 }
 
-.frise,
-.liens {
+.bouton.secondaire:hover {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--fond);
+}
+
+.bouton:active,
+.copie button:active {
+    transform: translateY(1px);
+}
+
+.bouton:focus-visible,
+.copie button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.dernier {
+    max-width: 620px;
+    margin: 40px 0 0;
+    color: var(--doux);
+}
+
+/* Sections numérotées, séparées par un trait d'encre */
+
+main > section {
+    counter-increment: section;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: var(--trait);
+}
+
+.intro + section {
+    margin-top: 56px;
+}
+
+main > section > h2 {
+    margin: 0 0 16px;
+    color: var(--doux);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+main > section > h2::before {
+    content: counter(section, decimal-leading-zero) "  ";
+    color: var(--accent);
+}
+
+main > section > p:first-of-type,
+main > section > ul:first-of-type {
+    margin-top: 0;
+}
+
+main > section > p {
+    margin-bottom: 12px;
+}
+
+/* Parcours et diplômes : année en chasse fixe, filet pointillé */
+
+.frise {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -257,11 +365,20 @@ section {
 .definitions {
     display: grid;
     grid-template-columns: 160px 1fr;
-    gap: 12px 16px;
+    gap: 0 16px;
 }
 
-.frise li + li {
-    margin-top: 12px;
+.frise li {
+    padding: 8px 0;
+    border-bottom: var(--filet);
+}
+
+.frise li:first-child {
+    padding-top: 0;
+}
+
+.frise li:last-child {
+    border-bottom: 0;
 }
 
 .frise p,
@@ -272,12 +389,33 @@ section {
 
 .annee,
 .definitions dt {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--accent);
-    font-weight: 600;
 }
 
+.definitions dt,
+.definitions dd {
+    padding: 8px 0;
+    border-bottom: var(--filet);
+}
+
+.definitions dt:nth-last-of-type(1),
+.definitions dd:last-of-type {
+    border-bottom: 0;
+}
+
+.definitions dt {
+    padding-top: 10px;
+}
+
+/* Stages : une fiche chacun, séparées par un filet */
+
 .stage + .stage {
-    margin-top: 32px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: var(--filet);
 }
 
 .stage h3 {
@@ -286,37 +424,45 @@ section {
 }
 
 .lieu {
-    margin: 2px 0 10px;
+    margin: 4px 0 12px;
     color: var(--doux);
+    font-family: var(--mono);
+    font-size: 0.85rem;
 }
 
 .stage ul {
     margin: 0;
-    padding-left: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.stage li {
+    padding-left: 1.4em;
+    text-indent: -1.4em;
+}
+
+.stage li::before {
+    content: "–  ";
+    color: var(--accent);
+    font-family: var(--mono);
 }
 
 .stage li + li {
-    margin-top: 4px;
+    margin-top: 6px;
 }
 
-.liens li + li {
-    margin-top: 8px;
-}
-
-.liens a {
-    font-weight: 600;
-}
-
-/* Captures du jeu */
+/* Captures du jeu, numérotées comme les figures d'un rapport */
 
 .captures {
-    margin: 16px 0 0;
+    margin: 20px 0 0;
+    counter-reset: figure;
 }
 
 .captures img {
     display: block;
     width: 100%;
     height: auto;
+    border: var(--trait);
 }
 
 .captures img + img {
@@ -326,7 +472,49 @@ section {
 .captures figcaption {
     margin-top: 8px;
     color: var(--doux);
-    font-size: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+
+.captures figcaption::before {
+    content: "Fig. 1 et 2 : ";
+}
+
+/* Outils : logo et nom, sur une ligne */
+
+.logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 20px 0 0;
+    padding: 16px 0 0;
+    border-top: var(--filet);
+    list-style: none;
+}
+
+.logos li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+
+.logos .ico {
+    width: 20px;
+    height: 20px;
+    color: var(--texte);
+}
+
+/* Documents */
+
+.liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 /* Contact */
@@ -349,9 +537,9 @@ section {
 
 .copie code {
     padding: 8px 12px;
-    background-color: var(--colonne);
-    border-radius: 6px;
-    font-size: 1rem;
+    border: var(--trait);
+    font-family: var(--mono);
+    font-size: 0.95rem;
 }
 
 .copie button {
@@ -361,40 +549,18 @@ section {
     min-height: 44px;
     padding: 8px 18px;
     border: 2px solid var(--accent);
-    border-radius: 6px;
     background: none;
     color: var(--accent);
-    font: inherit;
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .copie button:hover {
     background-color: var(--accent);
     color: var(--fond);
-}
-
-/* Boutons : taille tactile, appui et focus clavier visibles */
-
-.bouton,
-.copie button {
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.bouton {
-    min-height: 48px;
-    padding-block: 10px;
-}
-
-.bouton:active,
-.copie button:active {
-    transform: translateY(1px);
-}
-
-.bouton:focus-visible,
-.copie button:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
 }
 
 #retour {
@@ -406,7 +572,10 @@ section {
 
 footer {
     margin-top: 64px;
-    font-size: 0.9rem;
+    padding-top: 16px;
+    border-top: var(--filet);
+    font-family: var(--mono);
+    font-size: 0.8rem;
 }
 
 footer a {
@@ -416,124 +585,28 @@ footer a {
 
 .page-accueil footer {
     margin-top: auto;
-    padding-top: 64px;
-}
-
-/* Pages légales : texte à compléter */
-
-.a-completer {
-    color: var(--doux);
-    font-style: italic;
-}
-
-/* Titres de section avec icône, logos des outils, mentions du pied de page */
-
-h2 .ico {
-    margin-right: 10px;
-    color: var(--accent);
-    vertical-align: -0.18em;
-}
-
-.logos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.logos li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--doux);
-}
-
-.logos .ico {
-    width: 24px;
-    height: 24px;
-    color: var(--accent);
-}
-
-.dernier {
-    max-width: 600px;
-    margin: 40px 0 0;
-    color: var(--doux);
 }
 
 footer .credits {
     margin: 12px 0 0;
     color: var(--doux);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
 }
 
-/* Animations : une par catégorie, jamais si le visiteur les a désactivées */
+/* Une seule animation : fondu au changement de page, si le visiteur les accepte */
 
 @media (prefers-reduced-motion: no-preference) {
-    /* Changement de page : les couleurs de la colonne passent en fondu */
     @view-transition {
         navigation: auto;
     }
 
     ::view-transition-group(root) {
-        animation-duration: 0.35s;
+        animation-duration: 0.25s;
     }
-
-    /* Accueil : le contenu monte l'un après l'autre */
-    .page-accueil > *:not(footer) {
-        animation: monter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-
-    .page-accueil > :nth-child(2) { animation-delay: 0.08s; }
-    .page-accueil > :nth-child(3) { animation-delay: 0.16s; }
-    .page-accueil > :nth-child(4) { animation-delay: 0.24s; }
-    .page-accueil > :nth-child(5) { animation-delay: 0.32s; }
-
-    /* Contact : les boutons arrivent de la gauche */
-    .choix li {
-        animation: entrer 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-
-    .choix li:nth-child(2) { animation-delay: 0.1s; }
-    .choix li:nth-child(3) { animation-delay: 0.2s; }
 }
 
-@keyframes monter {
-    from { opacity: 0; transform: translateY(16px); }
-}
+/* Grand écran : le titre de section à gauche, son contenu à droite */
 
-@keyframes entrer {
-    from { opacity: 0; transform: translateX(-24px); }
-}
-
-/* Mise en page éditoriale : le titre de chaque section à gauche, son contenu à droite */
-
-main {
-    max-width: 1040px;
-}
-
-main > section {
-    margin-top: 48px;
-    padding-top: 32px;
-    border-top: 1px solid color-mix(in srgb, var(--texte) 16%, transparent);
-}
-
-main > section > h2 {
-    margin: 0 0 16px;
-    font-size: 1.2rem;
-}
-
-main > section > p:first-of-type,
-main > section > ul:first-of-type {
-    margin-top: 0;
-}
-
-main > section > p {
-    margin-bottom: 12px;
-}
-
-/* Grand écran : titre à gauche, contenu à droite */
 @media (min-width: 1100px) {
     main > section {
         display: grid;
@@ -553,12 +626,7 @@ main > section > p {
     }
 }
 
-/* La première section suit directement l'introduction */
-.intro + section {
-    margin-top: 56px;
-}
-
-/* Écrans étroits : la colonne passe au-dessus du contenu */
+/* Écrans étroits */
 
 @media (max-width: 800px) {
     body {
@@ -569,6 +637,8 @@ main > section > p {
         position: static;
         height: auto;
         padding: 20px;
+        border-right: 0;
+        border-bottom: var(--trait);
     }
 
     .nom {
@@ -578,15 +648,11 @@ main > section > p {
     nav ul {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: 4px 20px;
     }
 
-    nav a {
-        padding: 8px 10px;
-    }
-
-    nav li + li {
-        margin-top: 0;
+    .cartouche {
+        margin-top: 20px;
     }
 
     address {
@@ -600,11 +666,6 @@ main > section > p {
     main > section {
         display: block;
         margin-top: 40px;
-        padding-top: 24px;
-    }
-
-    main > section > h2 {
-        margin-bottom: 16px;
     }
 
     h1 {
@@ -614,109 +675,9 @@ main > section > p {
     .frise li,
     .definitions {
         grid-template-columns: 1fr;
-        gap: 0;
     }
 
-    .definitions dd + dt {
-        margin-top: 12px;
+    .definitions dd {
+        padding-top: 0;
     }
-}
-
-/* À propos : repères visuels */
-
-h1::after {
-    content: "";
-    display: block;
-    width: 56px;
-    height: 4px;
-    margin-top: 16px;
-    background-color: var(--accent);
-}
-
-main > section > h2 {
-    color: var(--accent);
-}
-
-/* Stages : une barre de couleur à gauche, le plus récent sur fond teinté */
-.stage {
-    padding-left: 20px;
-    border-left: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.stage.recent {
-    padding: 20px 24px;
-    border-left-color: var(--accent);
-    background-color: color-mix(in srgb, var(--accent) 8%, var(--fond));
-}
-
-.etiquette {
-    display: inline-block;
-    margin-bottom: 6px;
-    padding: 2px 10px;
-    border-radius: 4px;
-    background-color: var(--accent);
-    color: var(--fond);
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.stage li::marker {
-    color: var(--accent);
-}
-
-.captures img {
-    border: 1px solid color-mix(in srgb, var(--texte) 18%, transparent);
-    border-radius: 4px;
-}
-
-/* Parcours : l'année dans une pastille */
-.frise .annee {
-    align-self: start;
-    justify-self: start;
-    padding: 2px 10px;
-    border-radius: 4px;
-    background-color: color-mix(in srgb, var(--accent) 12%, var(--fond));
-}
-
-.frise li + li {
-    margin-top: 14px;
-}
-
-/* Outils : pastilles avec logo */
-.logos li {
-    padding: 6px 14px 6px 10px;
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    border-radius: 999px;
-    background-color: color-mix(in srgb, var(--accent) 7%, var(--fond));
-    color: var(--texte);
-}
-
-.definitions {
-    row-gap: 14px;
-}
-
-/* Documents : mêmes boutons que l'accueil, le second en contour */
-.liens {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.liens li + li {
-    margin-top: 0;
-}
-
-.bouton.secondaire {
-    border: 2px solid var(--accent);
-    background-color: transparent;
-    color: var(--accent);
-}
-
-.bouton.secondaire:hover {
-    background-color: var(--accent);
-    color: var(--fond);
-}
-
-.liens .bouton {
-    box-sizing: border-box;
 }

@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="À propos de Ghelis Elyes : projet, parcours scolaire, stages détaillés, compétences et centres d’intérêt.">
     <title>À propos – Ghelis Elyes</title>
-    <link rel="icon" href="data:,">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600&display=swap">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="polices/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,9 +16,10 @@
             <ul>
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="apropos.html" aria-current="page">À propos de moi</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
-        <address><a href="mailto:gheliselyes883@gmail.com">M’écrire un e-mail</a></address>
+        <address><a href="contact.html">M’écrire un e-mail</a></address>
     </header>
 
     <main>
@@ -52,6 +51,22 @@
 
         <section>
             <h2>Stages</h2>
+
+            <article class="stage">
+                <h3>Nîmes Métropole, service informatique</h3>
+                <p class="lieu">Nîmes, du 23 novembre au 18 décembre 2026 (4 semaines)</p>
+                <ul>
+                    <li>Création de ce site de présentation en HTML et CSS, mis en ligne avec GitHub Pages.</li>
+                    <li>Développement d’un jeu vidéo 2D, Floppy Bird, avec Unity 6 et le langage C# (1er au 3 décembre) : menu, score, record enregistré, pièces, médailles, trois niveaux, cycle du jour et de la nuit, pluie et orage.</li>
+                    <li>Graphismes dessinés pour le projet avec des scripts Python, bruitages libres de droits (licence CC0).</li>
+                    <li>Aide d’un assistant IA pour les ajouts les plus complexes, comme la météo.</li>
+                </ul>
+                <figure class="captures">
+                    <img src="images/floppy-bird-jeu.png" width="1800" height="533" alt="Six captures du jeu Floppy Bird : menu, début de partie, tuyaux de jour, au crépuscule, de nuit et écran de fin de partie.">
+                    <img src="images/floppy-bird-niveaux.png" width="1800" height="533" alt="Six captures du jeu Floppy Bird : niveau 2 sur la côte, puis niveau 3 avec nuages, pluie, éclair et orage de nuit.">
+                    <figcaption>Floppy Bird : le désert (niveau 1), la côte (niveau 2) et la météo (niveau 3).</figcaption>
+                </figure>
+            </article>
 
             <article class="stage">
                 <h3>Casa Cartouches</h3>
@@ -99,7 +114,9 @@
                 <dt>Électronique</dt>
                 <dd>Installation de systèmes domotiques, lecture de cartes électroniques</dd>
                 <dt>Web</dt>
-                <dd>HTML et CSS, programmation</dd>
+                <dd>HTML et CSS, mise en ligne avec GitHub Pages</dd>
+                <dt>Programmation</dt>
+                <dd>C# avec Unity (jeu vidéo 2D), Python</dd>
             </dl>
         </section>
 
@@ -122,6 +139,11 @@
                 <li><a href="Lettre_Motivation.pdf" download target="_blank" rel="noopener">Ma lettre de motivation</a></li>
             </ul>
         </section>
+
+        <footer>
+            <a href="mentions-legales.html">Mentions légales</a>
+            <a href="confidentialite.html">Politique de confidentialité</a>
+        </footer>
     </main>
 </body>
 </html>

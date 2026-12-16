@@ -1,3 +1,21 @@
+/* Polices hébergées sur le site (aucune requête vers Google) */
+
+@font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("polices/fraunces-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("polices/manrope-latin.woff2") format("woff2");
+}
+
 /* Couleurs du site */
 
 :root {
@@ -219,6 +237,93 @@ section {
 
 .liens a {
     font-weight: 600;
+}
+
+/* Captures du jeu */
+
+.captures {
+    margin: 16px 0 0;
+}
+
+.captures img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.captures img + img {
+    margin-top: 8px;
+}
+
+.captures figcaption {
+    margin-top: 8px;
+    color: var(--doux);
+    font-size: 0.9rem;
+}
+
+/* Contact */
+
+.choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.copie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.copie code {
+    padding: 8px 12px;
+    background-color: var(--colonne);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.copie button {
+    padding: 8px 16px;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copie button:hover {
+    background-color: var(--accent);
+    color: var(--fond);
+}
+
+/* Pied de page : liens légaux */
+
+footer {
+    margin-top: 64px;
+    font-size: 0.9rem;
+}
+
+footer a {
+    margin-right: 20px;
+    color: var(--doux);
+}
+
+.page-accueil footer {
+    margin-top: auto;
+    padding-top: 64px;
+}
+
+/* Pages légales : texte à compléter */
+
+.a-completer {
+    color: var(--doux);
+    font-style: italic;
 }
 
 /* Écrans étroits : la colonne passe au-dessus du contenu */
